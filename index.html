@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screener Crecimiento US</title>
+<meta name="description" content="Screener de valores de crecimiento US con Top selección y gráficos semanales.">
+<meta name="theme-color" content="#232F3E">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Screener">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --navy:#232F3E;--navy-2:#2E3D50;--orange:#FF9900;--green:#1F8E3D;--blue:#1F6FB5;--purple:#7A4FB7;--red:#C0392B;
+  --bg:#F7F7F7;--card:#FFFFFF;--text:#232F3E;--muted:#6B7280;--border:#E5E7EB;--soft:#F7F7F7;--hair:rgba(35,47,62,.08);
+  --shadow:0 1px 2px rgba(35,47,62,.06),0 4px 14px rgba(35,47,62,.06);
+  --glow:0 0 0 1px rgba(255,153,0,.55),0 6px 22px rgba(255,153,0,.28);
+  --top-tint:rgba(255,153,0,.07);--glass:rgba(255,255,255,.82);
+  --green-t:#1F8E3D;--purple-t:#7A4FB7;--blue-t:#1F6FB5;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0F141B;--card:#18212C;--text:#E8ECF1;--muted:#97A1AE;--border:#2A3646;--soft:#111821;--hair:rgba(255,255,255,.07);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
+    --glow:0 0 0 1px rgba(255,153,0,.6),0 8px 26px rgba(255,153,0,.18);
+    --top-tint:rgba(255,153,0,.09);--glass:rgba(24,33,44,.82);
+    --green-t:#4CC06A;--purple-t:#A98BE0;--blue-t:#5FA4E6}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--navy)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%;min-height:100vh;font-feature-settings:"tnum" 1}
+.wrap{max-width:1320px;margin:0 auto;padding:0 calc(20px + var(--sar)) 0 calc(20px + var(--sal))}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;border-left:14px solid var(--orange);border-radius:0 var(--r) var(--r) 0;
+  background:radial-gradient(120% 140% at 100% 0%,#33465E 0%,var(--navy) 55%);padding:34px 32px 30px;margin:24px 0 8px}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,153,0,.18),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,153,0,.2)}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;line-height:1.1;margin:0 0 8px;font-weight:700;padding-right:56px;letter-spacing:-.01em}
+.hero .sub{font-style:italic;color:rgba(255,255,255,.72);margin:0 0 22px}
+.refresh{position:absolute;top:26px;right:24px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,153,0,.7);background:rgba(255,255,255,.04);
+  color:var(--orange);font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;z-index:1}
+.refresh:active{background:rgba(255,153,0,.18);transform:scale(.94)}
+.refresh.spin span{display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1.5px solid var(--orange);border-radius:999px;padding:5px 12px;font-size:13px;color:#fff;background:rgba(255,153,0,.06);white-space:nowrap}
+.count{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.count b{font-size:64px;color:var(--orange);line-height:1;font-family:Georgia,serif;letter-spacing:-.02em}
+.count span{font-size:17px;color:rgba(255,255,255,.88)}
+
+/* ---------- Section titles ---------- */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:38px 0 16px}
+h2.sec{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:0;letter-spacing:-.01em}
+.secsub{color:var(--muted);margin:4px 0 0}
+
+/* ---------- Top selection ---------- */
+.top-card{background:linear-gradient(180deg,var(--top-tint),var(--card) 140px);border-left:6px solid var(--orange);border-radius:0 var(--r) var(--r) 0;
+  box-shadow:var(--shadow);padding:22px 24px;margin-bottom:20px;position:relative}
+.rank{position:absolute;top:20px;right:22px;font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--orange);
+  border:1.5px solid var(--orange);border-radius:999px;min-width:38px;height:28px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.top-head{display:flex;align-items:center;gap:14px;padding-right:56px}
+.top-id{min-width:0}
+.top-head .tk{font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1.05}
+.top-head .nm{color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0 14px}
+.pill{display:inline-flex;align-items:baseline;gap:6px;background:var(--soft);border:1px solid var(--hair);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.pill strong{color:var(--text);font-size:15px}
+.reasons{display:grid;gap:10px}
+.reason{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:start;font-size:15px}
+.reason .lab{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 0 0;color:var(--orange)}
+.reason .txt{margin:0}
+.src{font-size:13px;color:var(--muted);margin:14px 0 0}
+.src a,.reason a{color:var(--blue-t);text-decoration:none;border-bottom:1px solid currentColor}
+.top-card .chart{margin-top:16px;border-radius:10px}
+
+/* ---------- Shared bits ---------- */
+.logo{width:48px;height:48px;background:var(--navy);padding:4px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.logo img{width:100%;height:100%;object-fit:contain}
+.logo .fb{color:#fff;font-weight:800;font-size:12px;text-align:center}
+.badge{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap;letter-spacing:.01em}
+.b-g{background:var(--green)}.b-o{background:var(--orange);color:#232F3E}.b-r{background:var(--red)}
+.chart{width:100%;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card)}
+.chart .ph{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;
+  background:linear-gradient(90deg,transparent,var(--hair),transparent) 0 0/200% 100% no-repeat;animation:sh 1.6s linear infinite}
+@keyframes sh{from{background-position:150% 0}to{background-position:-50% 0}}
+
+/* ---------- Toolbar ---------- */
+.toolbar{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  box-shadow:var(--shadow);border:1px solid var(--hair);border-radius:var(--r);padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin:38px 0 18px;position:sticky;top:calc(10px + var(--sat));z-index:5}
+.search{position:relative;flex:1;min-width:200px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.toolbar input,.toolbar select{font:inherit;font-size:16px;height:42px;padding:0 12px;border:1px solid var(--border);border-radius:10px;color:var(--text);background:var(--card);-webkit-appearance:none;appearance:none;outline:none}
+.toolbar input{width:100%;padding-left:36px}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,153,0,.2)}
+.toolbar select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.toolbar .shown{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+
+/* ---------- Grid cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;position:relative;border:1px solid var(--hair);min-width:0;transition:transform .15s}
+.card:active{transform:scale(.995)}
+.card.is-top{border:2px solid var(--orange);box-shadow:var(--glow);background:linear-gradient(180deg,var(--top-tint),var(--card) 55%)}
+.toptag{position:absolute;top:-11px;left:14px;background:var(--orange);color:#232F3E;font-size:11px;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.04em;box-shadow:0 2px 6px rgba(255,153,0,.35)}
+.c-head{display:flex;gap:12px;align-items:center}
+.c-id{min-width:0;flex:1}
+.c-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.c-tk{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.c-nm{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-sec{font-size:12px;color:var(--muted);opacity:.85}
+.price{display:flex;justify-content:space-between;align-items:baseline;background:var(--soft);border-radius:10px;padding:9px 12px;margin:14px 0 10px}
+.price b{font-size:20px;letter-spacing:-.01em}
+.price span{color:var(--muted);font-size:13px}
+.meter{margin:0 0 12px}
+.meter-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px}
+.meter-bar{height:5px;border-radius:999px;background:var(--soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--hair)}
+.meter-bar i{display:block;height:100%;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{border-left:3px solid;padding:2px 0 2px 9px}
+.stat small{display:block;font-size:11px;color:var(--muted)}
+.stat b{font-size:15px}
+.s-g{border-color:var(--green)}.s-g b{color:var(--green-t)}
+.s-p{border-color:var(--purple)}.s-p b{color:var(--purple-t)}
+.s-b{border-color:var(--blue)}.s-b b{color:var(--blue-t)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.state{padding:70px 0;text-align:center;color:var(--muted)}
+.state button{margin-top:14px;font:inherit;font-weight:700;padding:11px 20px;border-radius:10px;border:0;background:var(--orange);color:#232F3E}
+
+footer{border-top:3px solid var(--orange);margin-top:44px;padding:18px 0 calc(30px + var(--sab));color:var(--muted);font-size:13px}
+
+/* Installed on the Home Screen: the hero runs under the status bar */
+@media (display-mode: standalone){
+  .hero{margin-top:0;border-radius:0 0 var(--r) 0;padding-top:calc(30px + var(--sat))}
+  .refresh{top:calc(22px + var(--sat))}
+}
+@media (max-width:600px){
+  :root{--r:12px}
+  .wrap{padding:0 calc(12px + var(--sar)) 0 calc(12px + var(--sal))}
+  .hero{border-left-width:10px;border-radius:0 0 var(--r) 0;padding:calc(22px + var(--sat)) 18px 22px;
+    margin:0 calc(-12px - var(--sar)) 6px calc(-12px - var(--sal))}
+  .refresh{top:calc(18px + var(--sat));right:calc(14px + var(--sar))}
+  .hero h1{font-size:29px}
+  .chips{gap:6px;margin-bottom:20px}
+  .chip{font-size:12px;padding:4px 10px}
+  .count b{font-size:50px}
+  .sec-head{margin:26px 0 12px}
+  h2.sec{font-size:26px}
+  .top-card{padding:16px 16px 16px 16px;border-left-width:5px}
+  .rank{top:16px;right:14px}
+  .top-head{padding-right:50px}
+  .top-head .tk{font-size:26px}
+  .reason{grid-template-columns:1fr;gap:2px}
+  .reason .lab{padding:0}
+  .toolbar{padding:10px;gap:8px;margin:28px 0 14px}
+  .search{flex:1 1 100%;min-width:0}
+  .toolbar select{flex:1}
+  .grid{grid-template-columns:1fr;gap:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Screener</div>
+  <h1>Screener · Crecimiento US</h1>
+  <button class="refresh" id="refresh" aria-label="Recargar datos" title="Recargar datos"><span>↻</span></button>
+  <p class="sub" id="sub">Cargando… · vía stockanalysis.com</p>
+  <div class="chips">
+    <span class="chip">Market Cap &gt; $2 B</span><span class="chip">Precio &gt; $9</span><span class="chip">Sin dividendo</span><span class="chip">Ventas YoY &gt; 20%</span><span class="chip">Vol. medio &gt; 200 K</span><span class="chip">EPS prox. año &gt; 0%</span><span class="chip">A &lt; 20% de máx. 52 sem.</span>
+  </div>
+  <div class="count"><b id="total">–</b><span>valores cumplen los 7 filtros</span></div>
+</header>
+
+<main id="app"><div class="state">Cargando datos…</div></main>
+
+<footer id="foot">Fuente de datos: stockanalysis.com · Gráficos: TradingView</footer>
+</div>
+
+<script>
+const TV_SYM = {U:"NYSE:U"};
+const num = s => parseFloat(String(s).replace(/[%,$]/g,'')) || 0;
+const mcap = s => { const m = String(s).match(/([\d.,]+)([BTM])/); if(!m) return 0; const v=parseFloat(m[1].replace(/,/g,'')); return v*({T:1e12,B:1e9,M:1e6}[m[2]]); };
+const pct = v => Math.abs(v)>=1000 ? (v/1000).toFixed(1)+'k%' : v.toFixed(2)+'%';
+const volf = v => v>=1e6 ? (v/1e6).toFixed(1)+' M' : Math.round(v/1e3)+' K';
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+const dark = () => window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+
+const distCls = d => d<5?'g':d<12?'o':'r';
+const distColor = d => ({g:'var(--green)',o:'var(--orange)',r:'var(--red)'})[distCls(d)];
+function badge(hi){const d=Math.abs(hi);return `<span class="badge b-${distCls(d)}">${d.toFixed(1).replace('.',',')}% de máx.</span>`;}
+function meter(hi){const d=Math.min(Math.abs(hi),20);const w=Math.max(4,(20-d)/20*100);
+  return `<div class="meter"><div class="meter-top"><span>Cercanía a máx. 52 sem.</span><span>-20% → máx.</span></div><div class="meter-bar"><i style="width:${w}%;background:${distColor(d)}"></i></div></div>`;}
+function logo(tk){return `<div class="logo"><img src="https://financialmodelingprep.com/image-stock/${tk}.png" alt="${tk}" loading="lazy" onerror="this.parentNode.innerHTML='<span class=&quot;fb&quot;>${tk}</span>'"></div>`;}
+function chart(tk,h){return `<div class="chart" data-sym="${TV_SYM[tk]||tk}" style="height:${h}px"><div class="ph">Cargando gráfico…</div></div>`;}
+function reason(line){const m=String(line).match(/^<b>([^<]+?):?<\/b>:?\s*(.*)$/s);
+  return m?`<div class="reason"><span class="lab">${m[1].replace(/:$/,'')}</span><p class="txt">${m[2]}</p></div>`:`<div class="reason"><span class="lab"></span><p class="txt">${line}</p></div>`;}
+
+let data=[], topSet=new Set();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);loadTV(e.target);}),{rootMargin:'250px'});
+function observe(){document.querySelectorAll('.chart:not([data-loaded])').forEach(el=>io.observe(el));}
+function loadTV(el){
+  el.dataset.loaded='1';el.innerHTML='';
+  const dk=dark();
+  const c=document.createElement('div');c.className='tradingview-widget-container';c.style.height='100%';c.style.width='100%';
+  const w=document.createElement('div');w.className='tradingview-widget-container__widget';w.style.height='100%';w.style.width='100%';c.appendChild(w);
+  const sc=document.createElement('script');sc.type='text/javascript';sc.async=true;
+  sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  sc.innerHTML=JSON.stringify({autosize:true,symbol:el.dataset.sym,interval:"W",style:"1",range:"60M",locale:"en",timezone:"Etc/UTC",
+    theme:dk?"dark":"light",backgroundColor:dk?"rgba(24,33,44,1)":"rgba(255,255,255,1)",gridColor:dk?"rgba(42,54,70,0.6)":"rgba(229,231,235,0.6)",
+    hide_top_toolbar:true,hide_side_toolbar:true,hide_legend:true,hide_volume:true,allow_symbol_change:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
+  c.appendChild(sc);el.appendChild(c);
+}
+// Reload charts if the phone switches between light and dark
+if(window.matchMedia){matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{
+  document.querySelectorAll('.chart[data-loaded]').forEach(el=>{el.removeAttribute('data-loaded');el.innerHTML='<div class="ph">Cargando gráfico…</div>';});observe();});}
+
+function renderShell(d){
+  const TOP=d.top||[];
+  document.getElementById('sub').textContent=`${d.updated_label} · vía ${d.source||'stockanalysis.com'}`;
+  document.getElementById('total').textContent=data.length;
+  document.getElementById('foot').textContent=`${d.updated_label} · Fuente de datos: ${d.source||'stockanalysis.com'} · Gráficos: TradingView`;
+  const topHtml=TOP.map((t,i)=>{const x=data.find(r=>r.tk===t.tk);if(!x)return'';return `
+  <article class="top-card">
+    <span class="rank">#${i+1}</span>
+    <div class="top-head">${logo(x.tk)}<div class="top-id"><div class="tk">${x.tk}</div><div class="nm">${esc(x.name)}</div></div></div>
+    <div class="top-meta">${badge(x.hi)}<span class="pill"><strong>$${x.price.toFixed(2)}</strong></span><span class="pill">Market cap <strong>${x.mcapS}</strong></span><span class="pill">${esc(x.sector)}</span></div>
+    <div class="reasons">${t.lines.map(reason).join('')}</div>
+    <p class="src">Fuente: ${t.src}</p>
+    ${chart(x.tk,340)}
+  </article>`;}).join('');
+  const savedQ=store.get('scr_q')||'', savedS=store.get('scr_sort')||'mcap';
+  document.getElementById('app').innerHTML=`
+  <div class="sec-head"><div><h2 class="sec">Top selección</h2><p class="secsub">Los ${TOP.length} valores más destacados de este filtro</p></div></div>
+  <div id="top">${topHtml}</div>
+  <div class="toolbar">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar por ticker o nombre…" autocomplete="off" autocorrect="off" autocapitalize="characters" value="${esc(savedQ)}"></label>
+    <select id="sort" aria-label="Ordenar">
+      <option value="mcap">Market Cap desc</option>
+      <option value="rev">Ventas YoY desc</option>
+      <option value="eps">EPS prev. próx. año desc</option>
+      <option value="vol">Volumen medio desc</option>
+      <option value="hi">Más cerca de máx. histórico</option>
+      <option value="price">Precio desc</option>
+      <option value="tk">Ticker A-Z</option>
+    </select>
+    <span class="shown" id="shown"></span>
+  </div>
+  <div class="grid" id="grid"></div>`;
+  document.getElementById('sort').value=savedS;
+  document.getElementById('q').addEventListener('input',e=>{store.set('scr_q',e.target.value);renderGrid();});
+  document.getElementById('sort').addEventListener('change',e=>{store.set('scr_sort',e.target.value);renderGrid();});
+  renderGrid();
+}
+
+function renderGrid(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const s=document.getElementById('sort').value;
+  const f={mcap:(a,b)=>b.mcap-a.mcap,rev:(a,b)=>b.rev-a.rev,eps:(a,b)=>b.eps-a.eps,vol:(a,b)=>b.vol-a.vol,hi:(a,b)=>b.hi-a.hi,price:(a,b)=>b.price-a.price,tk:(a,b)=>a.tk.localeCompare(b.tk)}[s];
+  const list=data.filter(d=>!q||d.tk.toLowerCase().includes(q)||d.name.toLowerCase().includes(q)).sort(f);
+  document.getElementById('shown').textContent=`Mostrando ${list.length} de ${data.length}`;
+  document.getElementById('grid').innerHTML=list.length?list.map(d=>`
+  <div class="card${topSet.has(d.tk)?' is-top':''}">
+    ${topSet.has(d.tk)?'<span class="toptag">★ TOP SELECCIÓN</span>':''}
+    <div class="c-head">${logo(d.tk)}<div class="c-id"><div class="c-row"><span class="c-tk">${d.tk}</span>${badge(d.hi)}</div><div class="c-nm" title="${esc(d.name)}">${esc(d.name)}</div><div class="c-sec">${esc(d.sector)}</div></div></div>
+    <div class="price"><b>$${d.price.toFixed(2)}</b><span>${d.mcapS}</span></div>
+    ${meter(d.hi)}
+    <div class="stats"><div class="stat s-g"><small>Ventas YoY</small><b>${pct(d.rev)}</b></div><div class="stat s-p"><small>EPS prox.</small><b>${pct(d.eps)}</b></div><div class="stat s-b"><small>Vol. medio</small><b>${volf(d.vol)}</b></div></div>
+    ${chart(d.tk,220)}
+  </div>`).join(''):'<div class="empty">Ningún valor coincide con la búsqueda.</div>';
+  observe();
+}
+
+let currentStamp=null;
+async function load(force){
+  const btn=document.getElementById('refresh');btn.classList.add('spin');
+  try{
+    const r=await fetch('data.json'+(force?'?t='+Date.now():''),{cache:'no-cache'});
+    if(!r.ok) throw new Error(r.status);
+    const d=await r.json();
+    const stamp=d.updated+'|'+(d.rows||[]).length;
+    if(stamp===currentStamp){return;}
+    currentStamp=stamp;
+    data=d.rows.map(r=>({tk:r[0],name:r[1],mcapS:r[2],mcap:mcap(r[2]),price:num(r[3]),rev:num(r[4]),vol:num(r[5]),eps:num(r[6]),hi:num(r[7]),sector:r[8]}));
+    topSet=new Set((d.top||[]).map(t=>t.tk));
+    renderShell(d);
+  }catch(e){
+    if(!data.length) document.getElementById('app').innerHTML='<div class="state">No se han podido cargar los datos.<br><button onclick="load(true)">Reintentar</button></div>';
+  }finally{btn.classList.remove('spin');}
+}
+document.getElementById('refresh').addEventListener('click',()=>load(true));
+// When the installed app comes back to the foreground, pick up a newer data.json
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load(false);});
+load(false);
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

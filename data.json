@@ -1,0 +1,659 @@
+{
+ "updated": "2026-11-17",
+ "updated_label": "17 de noviembre de 2026",
+ "source": "stockanalysis.com",
+ "rows": [
+  [
+   "ANET",
+   "Arista Networks, Inc.",
+   "234.42B",
+   "185.55",
+   "40.74%",
+   "8,500,722",
+   "37.93%",
+   "-14.65%",
+   "Computer Hardware"
+  ],
+  [
+   "MNST",
+   "Monster Beverage Corporation",
+   "88.09B",
+   "45.00",
+   "20.18%",
+   "9,462,702",
+   "13.08%",
+   "-10.17%",
+   "Beverages - Non-Alcoholic"
+  ],
+  [
+   "SNPS",
+   "Synopsys, Inc.",
+   "82.92B",
+   "432.71",
+   "46.33%",
+   "1,823,412",
+   "23.15%",
+   "-19.79%",
+   "Software - Infrastructure"
+  ],
+  [
+   "ARGX",
+   "argenx SE",
+   "60.02B",
+   "944.76",
+   "60.60%",
+   "386,577",
+   "22.11%",
+   "-11.93%",
+   "Biotechnology"
+  ],
+  [
+   "ONC",
+   "BeOne Medicines AG",
+   "46.65B",
+   "408.37",
+   "22.14%",
+   "443,179",
+   "31.13%",
+   "-3.85%",
+   "Biotechnology"
+  ],
+  [
+   "WAT",
+   "Waters Corporation",
+   "44.22B",
+   "449.94",
+   "80.64%",
+   "949,006",
+   "12.69%",
+   "-6.91%",
+   "Diagnostics & Research"
+  ],
+  [
+   "CPAY",
+   "Corpay, Inc.",
+   "28.95B",
+   "452.54",
+   "21.22%",
+   "488,044",
+   "13.60%",
+   "-5.12%",
+   "Software - Infrastructure"
+  ],
+  [
+   "INCY",
+   "Incyte Corporation",
+   "24.27B",
+   "119.05",
+   "24.88%",
+   "1,715,040",
+   "152.01%",
+   "-10.22%",
+   "Biotechnology"
+  ],
+  [
+   "ARXS",
+   "Arxis, Inc.",
+   "22.86B",
+   "53.07",
+   "158.31%",
+   "814,114",
+   "26.86%",
+   "-14.07%",
+   "Aerospace & Defense"
+  ],
+  [
+   "IOT",
+   "Samsara Inc.",
+   "22.83B",
+   "38.98",
+   "29.50%",
+   "3,359,309",
+   "22.96%",
+   "-17.88%",
+   "Software - Infrastructure"
+  ],
+  [
+   "U",
+   "Unity Software Inc.",
+   "22.44B",
+   "50.56",
+   "20.86%",
+   "13,066,873",
+   "78.98%",
+   "-7.05%",
+   "Software - Application"
+  ],
+  [
+   "TOST",
+   "Toast, Inc.",
+   "19.70B",
+   "33.90",
+   "22.09%",
+   "9,534,671",
+   "23.37%",
+   "-9.34%",
+   "Software - Infrastructure"
+  ],
+  [
+   "MEDP",
+   "Medpace Holdings, Inc.",
+   "18.05B",
+   "645.33",
+   "20.35%",
+   "287,689",
+   "8.14%",
+   "-7.04%",
+   "Diagnostics & Research"
+  ],
+  [
+   "NBIX",
+   "Neurocrine Biosciences, Inc.",
+   "16.68B",
+   "164.80",
+   "37.98%",
+   "1,408,208",
+   "16.14%",
+   "-11.45%",
+   "Drug Manufacturers - Specialty & Generic"
+  ],
+  [
+   "JHX",
+   "James Hardie Industries plc",
+   "15.71B",
+   "27.16",
+   "47.39%",
+   "14,599,136",
+   "19.35%",
+   "-13.60%",
+   "Building Materials"
+  ],
+  [
+   "GKOS",
+   "Glaukos Corporation",
+   "14.45B",
+   "244.21",
+   "46.94%",
+   "1,878,177",
+   "119.17%",
+   "-4.30%",
+   "Medical Devices"
+  ],
+  [
+   "FROG",
+   "JFrog Ltd.",
+   "13.10B",
+   "105.09",
+   "27.78%",
+   "2,237,894",
+   "15.65%",
+   "-8.04%",
+   "Software - Application"
+  ],
+  [
+   "CHYM",
+   "Chime Financial, Inc.",
+   "12.89B",
+   "33.59",
+   "27.40%",
+   "4,713,531",
+   "108.43%",
+   "-5.51%",
+   "Software - Application"
+  ],
+  [
+   "FIVE",
+   "Five Below, Inc.",
+   "12.68B",
+   "230.29",
+   "25.57%",
+   "700,732",
+   "6.48%",
+   "-12.73%",
+   "Specialty Retail"
+  ],
+  [
+   "SAIL",
+   "SailPoint, Inc.",
+   "11.46B",
+   "20.08",
+   "20.13%",
+   "3,989,055",
+   "23.86%",
+   "-11.23%",
+   "Software - Infrastructure"
+  ],
+  [
+   "OSCR",
+   "Oscar Health, Inc.",
+   "9.59B",
+   "30.90",
+   "54.78%",
+   "5,296,973",
+   "6.65%",
+   "-19.87%",
+   "Healthcare Plans"
+  ],
+  [
+   "HNGE",
+   "Hinge Health, Inc.",
+   "9.44B",
+   "116.20",
+   "49.86%",
+   "1,885,352",
+   "26.56%",
+   "-8.07%",
+   "Health Information Services"
+  ],
+  [
+   "TGTX",
+   "TG Therapeutics, Inc.",
+   "8.77B",
+   "62.61",
+   "68.79%",
+   "2,072,317",
+   "184.62%",
+   "-7.97%",
+   "Biotechnology"
+  ],
+  [
+   "ZETA",
+   "Zeta Global Holdings Corp.",
+   "8.72B",
+   "34.13",
+   "40.96%",
+   "5,285,965",
+   "17.89%",
+   "-11.78%",
+   "Software - Infrastructure"
+  ],
+  [
+   "SLAB",
+   "Silicon Laboratories Inc.",
+   "7.39B",
+   "221.24",
+   "21.27%",
+   "424,186",
+   "43.48%",
+   "-1.01%",
+   "Semiconductors"
+  ],
+  [
+   "KNSA",
+   "Kiniksa Pharmaceuticals International, plc",
+   "7.38B",
+   "93.95",
+   "58.20%",
+   "892,394",
+   "38.88%",
+   "-5.40%",
+   "Drug Manufacturers - Specialty & Generic"
+  ],
+  [
+   "XMTR",
+   "Xometry, Inc.",
+   "6.78B",
+   "117.65",
+   "36.79%",
+   "886,000",
+   "65.42%",
+   "-7.72%",
+   "Industrial Distribution"
+  ],
+  [
+   "GLBE",
+   "Global-E Online Ltd.",
+   "6.74B",
+   "40.14",
+   "31.40%",
+   "1,222,678",
+   "23.83%",
+   "-11.34%",
+   "Internet Retail"
+  ],
+  [
+   "LOAR",
+   "Loar Holdings Inc.",
+   "6.72B",
+   "71.68",
+   "33.82%",
+   "1,261,776",
+   "19.63%",
+   "-13.10%",
+   "Aerospace & Defense"
+  ],
+  [
+   "ELF",
+   "e.l.f. Beauty, Inc.",
+   "6.55B",
+   "110.75",
+   "39.93%",
+   "1,499,994",
+   "7.48%",
+   "-10.05%",
+   "Household & Personal Products"
+  ],
+  [
+   "NAVN",
+   "Navan, Inc.",
+   "6.47B",
+   "24.83",
+   "34.83%",
+   "1,964,009",
+   "52.97%",
+   "-19.59%",
+   "Software - Application"
+  ],
+  [
+   "RDNT",
+   "RadNet, Inc.",
+   "6.01B",
+   "76.29",
+   "21.06%",
+   "750,822",
+   "79.71%",
+   "-11.13%",
+   "Diagnostics & Research"
+  ],
+  [
+   "LFST",
+   "LifeStance Health Group, Inc.",
+   "5.44B",
+   "14.30",
+   "22.62%",
+   "6,601,903",
+   "11.31%",
+   "-8.68%",
+   "Medical Care Facilities"
+  ],
+  [
+   "BRZE",
+   "Braze, Inc.",
+   "5.26B",
+   "46.34",
+   "27.44%",
+   "6,570,698",
+   "52.83%",
+   "-0.96%",
+   "Software - Application"
+  ],
+  [
+   "AX",
+   "Axos Financial, Inc.",
+   "4.99B",
+   "87.98",
+   "20.06%",
+   "315,264",
+   "12.48%",
+   "-16.45%",
+   "Banks - Regional"
+  ],
+  [
+   "LAUR",
+   "Laureate Education, Inc.",
+   "4.59B",
+   "33.82",
+   "20.90%",
+   "1,393,982",
+   "17.76%",
+   "-17.36%",
+   "Education & Training Services"
+  ],
+  [
+   "BWIN",
+   "The Baldwin Insurance Group, Inc.",
+   "4.52B",
+   "32.13",
+   "24.55%",
+   "1,189,940",
+   "26.30%",
+   "-1.76%",
+   "Insurance Brokers"
+  ],
+  [
+   "ARX",
+   "Accelerant Holdings",
+   "4.32B",
+   "19.87",
+   "28.91%",
+   "933,775",
+   "7.52%",
+   "-0.20%",
+   "Insurance Brokers"
+  ],
+  [
+   "LION",
+   "Lionsgate Studios Corp.",
+   "4.11B",
+   "13.81",
+   "23.30%",
+   "3,503,576",
+   "20.13%",
+   "-17.31%",
+   "Entertainment"
+  ],
+  [
+   "NP",
+   "Neptune Insurance Holdings Inc.",
+   "4.02B",
+   "29.07",
+   "33.75%",
+   "647,689",
+   "21.00%",
+   "-17.41%",
+   "Insurance Brokers"
+  ],
+  [
+   "APPN",
+   "Appian Corporation",
+   "3.83B",
+   "53.60",
+   "22.03%",
+   "1,134,450",
+   "24.04%",
+   "-6.39%",
+   "Software - Infrastructure"
+  ],
+  [
+   "FIGS",
+   "FIGS, Inc.",
+   "3.49B",
+   "21.08",
+   "28.93%",
+   "3,887,159",
+   "6.78%",
+   "-11.09%",
+   "Apparel Manufacturing"
+  ],
+  [
+   "AXGN",
+   "Axogen, Inc.",
+   "3.36B",
+   "56.26",
+   "24.32%",
+   "2,091,631",
+   "27.26%",
+   "-5.79%",
+   "Medical Devices"
+  ],
+  [
+   "AVPT",
+   "AvePoint, Inc.",
+   "3.32B",
+   "15.78",
+   "23.74%",
+   "3,995,113",
+   "4.86%",
+   "-9.93%",
+   "Software - Infrastructure"
+  ],
+  [
+   "CARG",
+   "CarGurus, Inc.",
+   "3.09B",
+   "34.60",
+   "24.55%",
+   "1,223,797",
+   "14.58%",
+   "-16.06%",
+   "Internet Content & Information"
+  ],
+  [
+   "VCEL",
+   "Vericel Corporation",
+   "2.98B",
+   "58.32",
+   "25.30%",
+   "924,131",
+   "32.96%",
+   "-2.59%",
+   "Biotechnology"
+  ],
+  [
+   "CALY",
+   "Callaway Golf Company",
+   "2.92B",
+   "16.69",
+   "362.03%",
+   "1,826,597",
+   "8.82%",
+   "-17.70%",
+   "Leisure"
+  ],
+  [
+   "CUBI",
+   "Customers Bancorp, Inc.",
+   "2.82B",
+   "84.66",
+   "28.11%",
+   "305,998",
+   "15.93%",
+   "-5.51%",
+   "Banks - Regional"
+  ],
+  [
+   "SKWD",
+   "Skyward Specialty Insurance Group, Inc.",
+   "2.81B",
+   "63.38",
+   "35.27%",
+   "374,306",
+   "9.43%",
+   "-3.97%",
+   "Insurance - Property & Casualty"
+  ],
+  [
+   "CXW",
+   "CoreCivic, Inc.",
+   "2.75B",
+   "31.79",
+   "26.90%",
+   "1,922,083",
+   "28.77%",
+   "-13.02%",
+   "Security & Protection Services"
+  ],
+  [
+   "FLYW",
+   "Flywire Corporation",
+   "2.65B",
+   "21.59",
+   "30.99%",
+   "1,977,889",
+   "0.34%",
+   "-4.41%",
+   "Software - Infrastructure"
+  ],
+  [
+   "GCT",
+   "GigaCloud Technology Inc.",
+   "2.27B",
+   "63.66",
+   "27.35%",
+   "631,482",
+   "23.73%",
+   "-5.55%",
+   "Software - Infrastructure"
+  ],
+  [
+   "TIC",
+   "TIC Solutions, Inc.",
+   "2.25B",
+   "10.26",
+   "72.91%",
+   "1,884,111",
+   "19.57%",
+   "-13.49%",
+   "Specialty Business Services"
+  ],
+  [
+   "AMPL",
+   "Amplitude, Inc.",
+   "2.17B",
+   "17.00",
+   "20.17%",
+   "1,975,914",
+   "106.97%",
+   "-9.81%",
+   "Software - Application"
+  ],
+  [
+   "ECPG",
+   "Encore Capital Group, Inc.",
+   "2.14B",
+   "102.78",
+   "27.20%",
+   "251,099",
+   "3.85%",
+   "-18.90%",
+   "Credit Services"
+  ]
+ ],
+ "top": [
+  {
+   "tk": "FLYW",
+   "lines": [
+    "<b>Momentum:</b> a solo un 4,4% de su máximo de 52 semanas tras subir cerca de un 35% desde finales de julio; las ventas crecen un 31% interanual.",
+    "<b>Sector:</b> Software - Infrastructure (pagos transfronterizos para educación, viajes y sanidad), uno de los sectores preferidos del filtro.",
+    "<b>Catalizador:</b> resultados del 3T26 (3-nov) con ingresos +25,1% y previsión de 2026 elevada (+25-27% a tipo de cambio constante); la acción subió un 13,8% el 4-nov. El EPS previsto para el próximo año es plano (+0,3%): ese es el punto débil."
+   ],
+   "src": "<a href=\"https://stockstory.org/us/stocks/nasdaq/flyw/news/why-up-down/flywire-flyw-shares-skyrocket-what-you-need-to-know\" target=\"_blank\" rel=\"noopener\">StockStory</a> · <a href=\"https://finviz.com/news/414659/flywire-reports-third-quarter-2026-financial-results\" target=\"_blank\" rel=\"noopener\">Finviz (nota de prensa del 3T26)</a>"
+  },
+  {
+   "tk": "CHYM",
+   "lines": [
+    "<b>Momentum:</b> a un 5,5% de máximos y cerca del máximo de su rango de 52 semanas; EPS previsto para el próximo año +108%.",
+    "<b>Sector:</b> Software - Application (neobanco); el crecimiento se acelera, no se frena.",
+    "<b>Catalizador:</b> 3T26 (4-nov): ingresos de 718 M$ (+32%, acelerando desde el +27%), tercer trimestre seguido con beneficio GAAP, previsión del 4T elevada y compra pendiente de Stride Bank."
+   ],
+   "src": "<a href=\"https://www.chime.com/newsroom/chime-reports-third-quarter-2026-financial-results/\" target=\"_blank\" rel=\"noopener\">Chime Newsroom</a> · <a href=\"https://www.panabee.com/news/chime-financial-earnings-q3-2026\" target=\"_blank\" rel=\"noopener\">Panabee</a>"
+  },
+  {
+   "tk": "GCT",
+   "lines": [
+    "<b>Momentum:</b> a un 5,5% de máximos; ventas +27% y EPS previsto para el próximo año +24%.",
+    "<b>Sector:</b> Software - Infrastructure (marketplace B2B de mercancía voluminosa), sector preferido.",
+    "<b>Catalizador:</b> 3T26 (5-nov): batió y elevó la previsión por tercer trimestre consecutivo; +11% tras los resultados. Presenta en las conferencias de RBC y ROTH del 17 y 18 de noviembre."
+   ],
+   "src": "<a href=\"https://finviz.com/news/417175/gigacloud-beats-and-raises-again-but-freight-driven-service-margins-are-masking-softer-product-economics\" target=\"_blank\" rel=\"noopener\">Earnings Whispers vía Finviz</a> · <a href=\"https://www.globenewswire.com/news-release/2026/11/10/3400217/0/en/index.html\" target=\"_blank\" rel=\"noopener\">GlobeNewswire</a>"
+  },
+  {
+   "tk": "CPAY",
+   "lines": [
+    "<b>Momentum:</b> a un 5,1% de máximos; marcó un máximo de cierre de un año (457,97 $) el 9-nov.",
+    "<b>Sector:</b> Software - Infrastructure (pagos corporativos), sector preferido; ventas +21%.",
+    "<b>Catalizador:</b> el 3T26 batió en ingresos y en BPA ajustado, con previsión anual elevada (unos 5.350 M$ de ingresos y unos 28 $ de BPA), 750 M$ de recompras en el trimestre y 1.000 M$ más autorizados. La acción subió un 8,3%."
+   ],
+   "src": "<a href=\"https://stockstory.org/us/stocks/nyse/cpay/news/why-up-down/why-is-corpay-cpay-stock-rocketing-higher-today\" target=\"_blank\" rel=\"noopener\">StockStory</a> · <a href=\"https://www.marketbeat.com/instant-alerts/transcript-corpay-q3-earnings-call-highlights-2026-11-05/\" target=\"_blank\" rel=\"noopener\">MarketBeat</a>"
+  },
+  {
+   "tk": "APPN",
+   "lines": [
+    "<b>Momentum:</b> a un 6,4% de máximos tras subir un 16,6% el día de resultados; ventas +22% y EPS previsto para el próximo año +24%.",
+    "<b>Sector:</b> Software - Infrastructure (automatización de procesos con IA), sector preferido; crecen los contratos con el gobierno de EE. UU.",
+    "<b>Catalizador:</b> 3T26 (5-nov): ingresos de 234,6 M$ (+25,5%) frente a los 216,8 M$ esperados, beneficio neto +58% y previsión anual elevada."
+   ],
+   "src": "<a href=\"https://stockstory.org/us/stocks/nasdaq/appn/news/earnings/appian-nasdaqappn-reports-strong-q3-2026-stock-jumps-166percent\" target=\"_blank\" rel=\"noopener\">StockStory</a> · <a href=\"https://capital.com/en-sg/news/appian-q3-net-income-jumps-58-to-12-34-million-q3\" target=\"_blank\" rel=\"noopener\">Capital.com</a>"
+  }
+ ]
+}

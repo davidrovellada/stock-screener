@@ -1,0 +1,17 @@
+{
+  "name": "Screener · Crecimiento US",
+  "short_name": "Screener",
+  "description": "Screener de valores de crecimiento US con Top selección y gráficos semanales.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#232F3E",
+  "theme_color": "#232F3E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
