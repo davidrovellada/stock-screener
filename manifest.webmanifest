@@ -1,7 +1,7 @@
 {
   "name": "Screener · Crecimiento US",
   "short_name": "Screener",
-  "description": "Screener de valores de crecimiento US con Top selección y gráficos semanales.",
+  "description": "Screener de valores de crecimiento US con Top selección y gráficos diarios.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

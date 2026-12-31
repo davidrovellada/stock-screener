@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Screener Crecimiento US</title>
-<meta name="description" content="Screener de valores de crecimiento US con Top selección y gráficos semanales.">
+<meta name="description" content="Screener de valores de crecimiento US con Top selección y gráficos diarios.">
 <meta name="theme-color" content="#232F3E">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -92,6 +92,13 @@ h2.sec{font-family:Georgia,serif;font-size:30px;line-height:1.15;margin:0;letter
 .chart .ph{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px;
   background:linear-gradient(90deg,transparent,var(--hair),transparent) 0 0/200% 100% no-repeat;animation:sh 1.6s linear infinite}
 @keyframes sh{from{background-position:150% 0}to{background-position:-50% 0}}
+
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:11px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:14px;height:3px;border-radius:2px;background:#FF6D00}
+.legend .l50::before{background:#43A047}
+.legend .lx::before{content:"+";width:auto;height:auto;background:none;color:#2962FF;font-size:16px;font-weight:800;line-height:11px}
+.legend .lv::before{width:8px;height:9px;border-radius:1px;background:linear-gradient(90deg,#92D2CC 50%,#F7A9A7 50%)}
 
 /* ---------- Toolbar ---------- */
 .toolbar{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
@@ -202,7 +209,7 @@ function badge(hi){const d=Math.abs(hi);return `<span class="badge b-${distCls(d
 function meter(hi){const d=Math.min(Math.abs(hi),20);const w=Math.max(4,(20-d)/20*100);
   return `<div class="meter"><div class="meter-top"><span>Cercanía a máx. 52 sem.</span><span>-20% → máx.</span></div><div class="meter-bar"><i style="width:${w}%;background:${distColor(d)}"></i></div></div>`;}
 function logo(tk){return `<div class="logo"><img src="https://financialmodelingprep.com/image-stock/${tk}.png" alt="${tk}" loading="lazy" onerror="this.parentNode.innerHTML='<span class=&quot;fb&quot;>${tk}</span>'"></div>`;}
-function chart(tk,h){return `<div class="chart" data-sym="${TV_SYM[tk]||tk}" style="height:${h}px"><div class="ph">Cargando gráfico…</div></div>`;}
+function chart(tk,h){return `<div class="chart" data-sym="${TV_SYM[tk]||tk}" style="height:${h}px"><div class="ph">Cargando gráfico…</div></div><div class="legend"><span class="l10">Media 10 días</span><span class="l50">Media 50 días</span><span class="lx">Cruce de medias</span><span class="lv">Volumen</span></div>`;}
 function reason(line){const m=String(line).match(/^<b>([^<]+?):?<\/b>:?\s*(.*)$/s);
   return m?`<div class="reason"><span class="lab">${m[1].replace(/:$/,'')}</span><p class="txt">${m[2]}</p></div>`:`<div class="reason"><span class="lab"></span><p class="txt">${line}</p></div>`;}
 
@@ -217,9 +224,11 @@ function loadTV(el){
   const w=document.createElement('div');w.className='tradingview-widget-container__widget';w.style.height='100%';w.style.width='100%';c.appendChild(w);
   const sc=document.createElement('script');sc.type='text/javascript';sc.async=true;
   sc.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
-  sc.innerHTML=JSON.stringify({autosize:true,symbol:el.dataset.sym,interval:"W",style:"1",range:"60M",locale:"en",timezone:"Etc/UTC",
+  sc.innerHTML=JSON.stringify({autosize:true,symbol:el.dataset.sym,interval:"D",style:"1",range:"12M",locale:"en",timezone:"Etc/UTC",
     theme:dk?"dark":"light",backgroundColor:dk?"rgba(24,33,44,1)":"rgba(255,255,255,1)",gridColor:dk?"rgba(42,54,70,0.6)":"rgba(229,231,235,0.6)",
-    hide_top_toolbar:true,hide_side_toolbar:true,hide_legend:true,hide_volume:true,allow_symbol_change:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
+    hide_top_toolbar:true,hide_side_toolbar:true,hide_legend:true,hide_volume:false,
+    // Two simple moving averages (10 and 50 daily bars) in different colours: orange and green
+    studies:[{id:"STD;MA%1Cross",inputs:{in_0:10,in_1:50}}],allow_symbol_change:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
   c.appendChild(sc);el.appendChild(c);
 }
 // Reload charts if the phone switches between light and dark
@@ -278,7 +287,7 @@ function renderGrid(){
     <div class="price"><b>$${d.price.toFixed(2)}</b><span>${d.mcapS}</span></div>
     ${meter(d.hi)}
     <div class="stats"><div class="stat s-g"><small>Ventas YoY</small><b>${pct(d.rev)}</b></div><div class="stat s-p"><small>EPS prox.</small><b>${pct(d.eps)}</b></div><div class="stat s-b"><small>Vol. medio</small><b>${volf(d.vol)}</b></div></div>
-    ${chart(d.tk,220)}
+    ${chart(d.tk,260)}
   </div>`).join(''):'<div class="empty">Ningún valor coincide con la búsqueda.</div>';
   observe();
 }
